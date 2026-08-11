@@ -1,0 +1,28 @@
+<IfModule mod_rewrite.c>
+  Options -Multiviews -Indexes
+  RewriteEngine On
+  RewriteBase /
+
+  # Protect application files and the SQLite database if entire repository is uploaded to public_html
+  RewriteRule ^(src|database)(/.*)?$ - [F,L,NC]
+  RewriteRule ^(config\.php|setup_db\.php|\.user\.ini)$ - [F,L,NC]
+
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^(.+)$ index.php?url=$1 [QSA,L]
+</IfModule>
+
+<IfModule mod_php7.c>
+  php_value upload_max_filesize 20M
+  php_value post_max_size 25M
+  php_value memory_limit 128M
+  php_value max_execution_time 120
+  php_value max_input_time 120
+</IfModule>
+<IfModule mod_php.c>
+  php_value upload_max_filesize 20M
+  php_value post_max_size 25M
+  php_value memory_limit 128M
+  php_value max_execution_time 120
+  php_value max_input_time 120
+</IfModule>
