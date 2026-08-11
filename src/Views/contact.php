@@ -41,15 +41,15 @@
             <h2 style="color: white; margin-bottom: 2rem;">Contact Information</h2>
             <div style="margin-bottom: 1.5rem;">
                 <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Address</h4>
-                <p>Santhi nagar 7th line,<br>Eluru, Eluru dist,<br>Andhra Pradesh</p>
+                <p><?= nl2br(htmlspecialchars(CONTACT_ADDRESS)) ?></p>
             </div>
             <div style="margin-bottom: 1.5rem;">
                 <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Phone</h4>
-                <p>81255-16549</p>
+                <p><?= htmlspecialchars(CONTACT_PHONE) ?></p>
             </div>
             <div style="margin-bottom: 1.5rem;">
                 <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Email</h4>
-                <p>nagababu.eluru@gmail.com</p>
+                <p><?= htmlspecialchars(CONTACT_EMAIL) ?></p>
             </div>
         </div>
     </div>

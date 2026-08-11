@@ -1,5 +1,7 @@
 # RR Acres Real Estate Website
 
+The project is live and active at [rracres.in](https://rracres.in).
+
 This PHP project is ready to upload directly to `public_html` on Hostinger.
 
 ## What is included
@@ -30,9 +32,15 @@ This PHP project is ready to upload directly to `public_html` on Hostinger.
 - The admin file uploader is now configured to allow files up to 20MB.
 - If you still see upload errors, check that `.user.ini` is present in the site root and that your Hostinger PHP settings allow `upload_max_filesize` and `post_max_size` to be increased.
 
+## Environment Configuration
+The project supports dynamic configuration using a `.env` file. Copy the provided `.env.example` file to `.env` and edit it to set your database details, site URLs, public contact info, and admin credentials:
+```bash
+cp .env.example .env
+```
+
 ## Admin login
-- Email: `admin@prideprojects.com`
-- Password: `admin123`
+- Default Email: `admin@example.com` (configurable via `ADMIN_EMAIL` in `.env`)
+- Default Password: `admin123` (configurable via `ADMIN_PASS` in `.env`)
 - Admin panel: `https://yourdomain.com/admin`
 
 ## Security notes

@@ -150,13 +150,31 @@ try {
         );");
     }
 
-    $pass = password_hash('admin123', PASSWORD_DEFAULT);
-    $db->exec("INSERT INTO users (name, email, password) VALUES ('Admin', 'admin@prideprojects.com', '$pass')");
+    $adminEmail = getenv('ADMIN_EMAIL') ?: 'admin@example.com';
+    $adminPassRaw = getenv('ADMIN_PASS') ?: 'admin123';
+    $pass = password_hash($adminPassRaw, PASSWORD_DEFAULT);
+    
+    $stmtUser = $db->prepare("INSERT INTO users (name, email, password) VALUES ('Admin', ?, ?)");
+    $stmtUser->execute([$adminEmail, $pass]);
 
-    $db->exec("INSERT INTO agents (name, role, phone, email, image_url) VALUES 
-        ('Rajesh Kumar', 'Senior Property Consultant', '+91 9876543210', 'rajesh@prideprojects.com', 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80'),
-        ('Priya Sharma', 'Investment Advisor', '+91 9876543211', 'priya@prideprojects.com', 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80')
-    ");
+    $agent1Email = getenv('AGENT1_EMAIL') ?: 'agent1@example.com';
+    $agent2Email = getenv('AGENT2_EMAIL') ?: 'agent2@example.com';
+    
+    $stmtAgent = $db->prepare("INSERT INTO agents (name, role, phone, email, image_url) VALUES (?, ?, ?, ?, ?)");
+    $stmtAgent->execute([
+        'Rajesh Kumar', 
+        'Senior Property Consultant', 
+        '+91 99999 99999', 
+        $agent1Email, 
+        'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80'
+    ]);
+    $stmtAgent->execute([
+        'Priya Sharma', 
+        'Investment Advisor', 
+        '+91 99999 99999', 
+        $agent2Email, 
+        'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80'
+    ]);
 
     $db->exec("INSERT INTO settings (setting_key, setting_value) VALUES 
         ('stat_deliveries', '500+'),

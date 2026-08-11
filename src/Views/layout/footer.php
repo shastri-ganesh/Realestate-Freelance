@@ -13,8 +13,8 @@
         </div>
         <div class="footer-col">
             <h4>Contact</h4>
-            <p>Email: nagababu.eluru@gmail.com</p>
-            <p>Phone: 81255-16549</p>
+            <p>Email: <?= htmlspecialchars(CONTACT_EMAIL) ?></p>
+            <p>Phone: <?= htmlspecialchars(CONTACT_PHONE) ?></p>
         </div>
     </div>
     <div class="footer-bottom">
